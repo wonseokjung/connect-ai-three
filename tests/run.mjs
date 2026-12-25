@@ -372,6 +372,18 @@ const colourTags = (file) => {
   const j = JSON.parse(ff('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=pix_fmt,color_range,color_space,color_primaries,color_transfer', '-of', 'json', file]).toString());
   return j.streams[0];
 };
+test('film: the self-check sees a video that does not move, and passes our own films', async () => {
+  const {checkVideo} = await import('../lib/film.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'c3-still-'));
+  const still = path.join(dir, 'still.mp4');
+  const ex = findExample('caustic-water');
+  ff('ffmpeg', ['-y', '-v', 'error', '-loop', '1', '-framerate', '30', '-i', path.join(ex.dir, 'preview.jpg'), '-t', '1', '-vf', 'scale=320:180:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-r', '30', ...BT709_OUT, still]);
+  const r = checkVideo(still, {frames: 30, fps: 30, width: 320, height: 180});
+  fs.rmSync(dir, {recursive: true, force: true});
+  ok(!r.ok && r.frozen >= 20 && r.problems.some((p) => p.includes('do not move')), JSON.stringify(r));
+  const bad = listExamples().map((e) => path.join(e.dir, 'preview.mp4')).filter((f) => fs.existsSync(f)).map((f) => ({f: path.relative(KIT, f), r: checkVideo(f)})).filter((x) => !x.r.ok);
+  eq(bad.map((x) => `${x.f}: ${x.r.problems.join('; ')}`), [], 'our own films');
+});
 // what every video we ship must say about its colours: yuv420p, limited (tv) range, BT.709. A video tagged
 // yuvj420p / pc / bt470bg plays with washed-out or shifted colours in YouTube, Premiere and QuickTime.
 const BT709 = {pix_fmt: 'yuv420p', color_range: 'tv', color_space: 'bt709', color_transfer: 'bt709', color_primaries: 'bt709'};
