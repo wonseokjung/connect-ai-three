@@ -644,6 +644,14 @@ test('film: a page films frame by frame to H.264 BT.709 with the exact frame cou
   ok(b.check.ok && b.check.frames === 24 && b.check.width === 360 && b.check.height === 640, JSON.stringify(b.check));
   fs.rmSync(dir, {recursive: true, force: true});
 }, {browser: true});
+test('film: the browser stays in the kit, the folder you film from gets only the video', () => {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'c3-cwd-'));
+  const r = spawnSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), 'example', 'caustic-water', '--video', 'me.mp4', '--seconds', '1', '--wait', '1', '--no-open'], {cwd, encoding: 'utf8'});
+  const left = fs.readdirSync(cwd).sort();
+  fs.rmSync(cwd, {recursive: true, force: true});
+  ok(r.status === 0, (r.stdout + r.stderr).slice(-600));
+  eq(left, ['me.jpg', 'me.mp4']);
+}, {browser: true});
 test('video: a rendered mp4 is yuv420p, tv range, BT.709, and a known colour comes back', async () => {
   const {renderVideo} = await import('../lib/render.mjs');
   const dir = tmpProject();
