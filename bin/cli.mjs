@@ -21,7 +21,7 @@ const open = (f) => {
   if (flag('no-open') || process.env.CI) return;
   const cmd = process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'cmd' : 'xdg-open';
   try {
-    spawn(cmd, process.platform === 'win32' ? ['/c', 'start', '', f] : [f], {stdio: 'ignore', detached: true}).unref();
+    spawn(cmd, process.platform === 'win32' ? ['/c', 'start', '', f] : [f], {stdio: 'ignore', detached: true}).on('error', () => {}).unref(); // no opener here: the path is printed anyway
   } catch {}
 };
 
