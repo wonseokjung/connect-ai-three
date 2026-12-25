@@ -8,6 +8,6 @@ Say it to your agent:
 
 Make it, in a copy of this repo:
 
-    npx github:wonseokjung/connect-ai-three make examples/explainer-fly
+    npx --allow-git=root github:wonseokjung/connect-ai-three make examples/explainer-fly
 
 How this tool works, told by the tool: what you say, the one file, the two outputs. One 3D space instead of slides.

@@ -19,19 +19,19 @@ HTML 한 파일로 만든 실시간 바다예요. 파도 스펙트럼을 매 프
 ## Run it
 
 ```bash
-npx github:wonseokjung/connect-ai-three example deep-ocean
+npx --allow-git=root github:wonseokjung/connect-ai-three example deep-ocean
 ```
 
 Make it a video (MP4 H.264, BT.709, frame-exact, 1920x1080; add `--9x16` for a vertical one, `--4k` for 3840x2160):
 
 ```bash
-npx github:wonseokjung/connect-ai-three example deep-ocean --video deep-ocean.mp4
+npx --allow-git=root github:wonseokjung/connect-ai-three example deep-ocean --video deep-ocean.mp4
 ```
 
 Your own copy to change (three.js then comes from a pinned CDN, so any static server works):
 
 ```bash
-npx github:wonseokjung/connect-ai-three example deep-ocean --copy my-deep-ocean
+npx --allow-git=root github:wonseokjung/connect-ai-three example deep-ocean --copy my-deep-ocean
 ```
 
 ## Where it comes from

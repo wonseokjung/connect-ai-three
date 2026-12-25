@@ -19,19 +19,19 @@ A glass tank of water on a tiled floor. Sunlight goes through the moving surface
 ## Run it
 
 ```bash
-npx github:wonseokjung/connect-ai-three example caustic-water
+npx --allow-git=root github:wonseokjung/connect-ai-three example caustic-water
 ```
 
 Make it a video (MP4 H.264, BT.709, frame-exact, 1920x1080; add `--9x16` for a vertical one, `--4k` for 3840x2160):
 
 ```bash
-npx github:wonseokjung/connect-ai-three example caustic-water --video caustic-water.mp4
+npx --allow-git=root github:wonseokjung/connect-ai-three example caustic-water --video caustic-water.mp4
 ```
 
 Your own copy to change (three.js then comes from a pinned CDN, so any static server works):
 
 ```bash
-npx github:wonseokjung/connect-ai-three example caustic-water --copy my-caustic-water
+npx --allow-git=root github:wonseokjung/connect-ai-three example caustic-water --copy my-caustic-water
 ```
 
 ## Where it comes from

@@ -21,11 +21,11 @@ behind the speaker.
 
 The kit does not ship anyone's footage. Run a cut on your own clip:
 
-    npx github:wonseokjung/connect-ai-video-motion analyze my-talk.mp4          # lesson 2's tool: writes work/face.json and work/matte
-    npx github:wonseokjung/connect-ai-three on-video my-talk.mp4 my-talk-three --faces my-talk-video-motion/work/face.json --matte my-talk-video-motion/work/matte
+    npx --allow-git=root github:wonseokjung/connect-ai-video-motion analyze my-talk.mp4          # lesson 2's tool: writes work/face.json and work/matte
+    npx --allow-git=root github:wonseokjung/connect-ai-three on-video my-talk.mp4 my-talk-three --faces my-talk-video-motion/work/face.json --matte my-talk-video-motion/work/matte
 
 Then copy a cut over `my-talk-three/scene.json`, move the objects to the empty parts of your own frame, set the times
-to your own words, and run `npx github:wonseokjung/connect-ai-three make my-talk-three --alpha`.
+to your own words, and run `npx --allow-git=root github:wonseokjung/connect-ai-three make my-talk-three --alpha`.
 
 - `keepOut` holds the face box and, marked `"front": true`, the mic arm: it is in front of the speaker but not part of
   the matte, so the check keeps 3D off it.

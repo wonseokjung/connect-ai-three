@@ -11,7 +11,7 @@ Three finished cinematic scenes, each one folder with its scene.json and the CC0
 Make one:
 
 ```bash
-npx github:wonseokjung/connect-ai-three make packs/pro/toy-showroom --short
+npx --allow-git=root github:wonseokjung/connect-ai-three make packs/pro/toy-showroom --short
 ```
 
 Models and HDRIs are from Poly Haven (CC0). Each HDRI's source is in its `.meta.json`.

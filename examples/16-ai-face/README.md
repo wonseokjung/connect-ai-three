@@ -19,19 +19,19 @@ A human head drawn as a cloud of glowing points that blinks, looks around and mo
 ## Run it
 
 ```bash
-npx github:wonseokjung/connect-ai-three example ai-face
+npx --allow-git=root github:wonseokjung/connect-ai-three example ai-face
 ```
 
 Make it a video (MP4 H.264, BT.709, frame-exact, 1920x1080; add `--9x16` for a vertical one, `--4k` for 3840x2160):
 
 ```bash
-npx github:wonseokjung/connect-ai-three example ai-face --video ai-face.mp4
+npx --allow-git=root github:wonseokjung/connect-ai-three example ai-face --video ai-face.mp4
 ```
 
 Your own copy to change (three.js then comes from a pinned CDN, so any static server works):
 
 ```bash
-npx github:wonseokjung/connect-ai-three example ai-face --copy my-ai-face
+npx --allow-git=root github:wonseokjung/connect-ai-three example ai-face --copy my-ai-face
 ```
 
 ## Where it comes from

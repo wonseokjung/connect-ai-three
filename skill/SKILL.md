@@ -20,7 +20,7 @@ Every request ends in a VIDEO. The web page is the stage; the video is what you 
 
 ## The flow, on every prompt
 
-1. **Rank what exists for this sentence.** Run `npx github:wonseokjung/connect-ai-three find "<the user's sentence>"`. If npm 12 answers `EALLOWGIT`, run it as `npx --allow-git=root github:wonseokjung/connect-ai-three`.
+1. **Rank what exists for this sentence.** Run `npx --allow-git=root github:wonseokjung/connect-ai-three find "<the user's sentence>"`.
    It ranks our examples, the community library (`catalog/community.json`: 74 licence-checked works in 10
    categories + 10 shared prompts) and fresh GitHub finds (GitHub-only mode, no browser). Rank by how good it will look
    AS VIDEO: light, motion, a camera path. Things that are only good to click (UI kits, editors, dashboards) go lower.
@@ -33,14 +33,14 @@ Every request ends in a VIDEO. The web page is the stage; the video is what you 
 5. **Camera and story.** Give the shot a beat: an establishing move, a reveal, a slow orbit or dolly
    (`"film": {"camera": {"type": "orbit", "degrees": 30, "dolly": 0.9}}` in example.json, or `--orbit 30`), or the
    page's own cinematic camera. 6 to 10 seconds, ease in and out.
-6. **Film it** frame-exact: `npx github:wonseokjung/connect-ai-three film <folder>` (16:9, 1920x1080) and
+6. **Film it** frame-exact: `npx --allow-git=root github:wonseokjung/connect-ai-three film <folder>` (16:9, 1920x1080) and
    `film <folder> --9x16` (1080x1920); `--4k` for 3840x2160; `--seconds 8`. For a kit example:
    `example <name> --video out.mp4 [--9x16]`. The page's clock is frozen and stepped 1/30 s per frame, so a slow page
    never drops a frame. Output: H.264, yuv420p, limited range, BT.709. In the page, `window.__FILM__` is true while
    filming: turn off adaptive resolution, start cards, HUDs and audio there. Sound is optional and code-made only.
 7. **Self-check, then show.** The film command prints PASS or FIX lines (frame count, colour tags, size, black or frozen
    stretches, page errors) and writes a still next to the video. LOOK at the still and at 3 frames before you show it.
-   `npx github:wonseokjung/connect-ai-three smoke <name>` checks a page for console errors.
+   `npx --allow-git=root github:wonseokjung/connect-ai-three smoke <name>` checks a page for console errors.
 8. **Credit.** Author, repo or post link, licence in `NOTICE.md` / `SOURCES.md`, licence text next to the code, and a
    credit line in the video description you suggest.
 
@@ -87,8 +87,8 @@ Built from shared prompts (our own code, no code from the original, credited "in
 
 `examples` lists them all with the sentence that made each one.
 
-1. `npx github:wonseokjung/connect-ai-three examples` lists them; `library` lists the 74 community works and the 10 shared prompts.
-2. Copy the closest one: `npx github:wonseokjung/connect-ai-three example <name> --copy <folder>` (three.js from a
+1. `npx --allow-git=root github:wonseokjung/connect-ai-three examples` lists them; `library` lists the 74 community works and the 10 shared prompts.
+2. Copy the closest one: `npx --allow-git=root github:wonseokjung/connect-ai-three example <name> --copy <folder>` (three.js from a
    pinned CDN), or bring a library / fresh work in with `fetch <owner/repo> --to <folder>`: it copies only code under a
    cleared licence, writes the licence text and `SOURCES.md` (what was copied, what was left out and why) and never
    runs anything from the repo.
@@ -162,14 +162,14 @@ items, each a complete working spec with a one-line prompt). Read the items you 
 ### Steps
 
 1. Make a folder for the scene. Put the user's files (model `.glb`, logo `.svg`, images, video) in `assets/`.
-2. Write `scene.json`. Start from the closest catalog item: `npx github:wonseokjung/connect-ai-three use <id> <folder>`.
-3. Run `npx github:wonseokjung/connect-ai-three make <folder>` (add `--short` and/or `--alpha` if asked).
+2. Write `scene.json`. Start from the closest catalog item: `npx --allow-git=root github:wonseokjung/connect-ai-three use <id> <folder>`.
+3. Run `npx --allow-git=root github:wonseokjung/connect-ai-three make <folder>` (add `--short` and/or `--alpha` if asked).
 4. Open `out/sheet.jpg` and LOOK at it. Read `out/report.md`. Fix every "FIX" line and re-run. Do not say it is
    done before the check says PASS and you have seen the stills.
 5. Tell the user the two paths (page + video) in one line. Offer one next change.
 
-Only the page: `npx github:wonseokjung/connect-ai-three web <folder>`. Only the check: `npx github:wonseokjung/connect-ai-three check <folder>`.
-On their own video: `npx github:wonseokjung/connect-ai-three on-video talk.mp4 <folder> --faces <face.json> --matte <matte folder>`
+Only the page: `npx --allow-git=root github:wonseokjung/connect-ai-three web <folder>`. Only the check: `npx --allow-git=root github:wonseokjung/connect-ai-three check <folder>`.
+On their own video: `npx --allow-git=root github:wonseokjung/connect-ai-three on-video talk.mp4 <folder> --faces <face.json> --matte <matte folder>`
 (both come from `connect-ai-video-motion`'s `work/` folder; or `--face x,y,w,h` as fractions of the frame). With the
 matte every 3D object is drawn BEHIND the person: use it whenever it exists.
 

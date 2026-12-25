@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {listExamples, EXAMPLES} from '../lib/examples.mjs';
 
-const RUN = 'npx github:wonseokjung/connect-ai-three';
+const RUN = 'npx --allow-git=root github:wonseokjung/connect-ai-three';
 const src = (s) => `- ${s.url ? `[${s.name}](${s.url})` : s.name} (${s.license === 'own' ? 'made for this kit' : s.license}): ${s.what}`;
 const all = listExamples();
 

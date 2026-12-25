@@ -8,8 +8,8 @@ Say it to your agent:
 
 Make it, in a copy of this repo:
 
-    npx github:wonseokjung/connect-ai-three make examples/flythrough --short
-    npx github:wonseokjung/connect-ai-three web examples/flythrough --serve     # the page keeps the three models next to it, so open it from a small server
+    npx --allow-git=root github:wonseokjung/connect-ai-three make examples/flythrough --short
+    npx --allow-git=root github:wonseokjung/connect-ai-three web examples/flythrough --serve     # the page keeps the three models next to it, so open it from a small server
 
 The camera stops at each pedestal with `shots`. With three detailed models the check counts 434 draw calls and lists that under "worth a look".
 

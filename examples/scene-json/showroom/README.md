@@ -8,7 +8,7 @@ Say it to your agent:
 
 Make it, in a copy of this repo:
 
-    npx github:wonseokjung/connect-ai-three make examples/showroom --short
+    npx --allow-git=root github:wonseokjung/connect-ai-three make examples/showroom --short
 
 You get `out/web/index.html` (one file, the model inside), `out/video.mp4`, `out/short_9x16.mp4`, a still sheet and the check report.
 Soft dark pools (`contact`) under the stage and the toys keep them on the floor instead of floating.

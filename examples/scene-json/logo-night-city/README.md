@@ -8,6 +8,6 @@ Say it to your agent:
 
 Make it, in a copy of this repo:
 
-    npx github:wonseokjung/connect-ai-three make examples/logo-night-city --short
+    npx --allow-git=root github:wonseokjung/connect-ai-three make examples/logo-night-city --short
 
 One slow push-in. The reflection in the mirror floor is kept dim, and the city stays far back with depth of field.

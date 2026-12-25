@@ -42,10 +42,10 @@ The 15 below come from the community: 12 works from X, licence-checked and adapt
 ## From one sentence to a video
 
 ```bash
-npx github:wonseokjung/connect-ai-three find "a resort film, flying slowly over the sea at golden hour"
+npx --allow-git=root github:wonseokjung/connect-ai-three find "a resort film, flying slowly over the sea at golden hour"
 ```
 
-This line downloads from GitHub, so it needs [Git](https://git-scm.com). If npm 12 answers `EALLOWGIT`, allow this one download: `npx --allow-git=root github:wonseokjung/connect-ai-three install`.
+This line downloads from GitHub, so it needs [Git](https://git-scm.com).
 
 1. **Find**: one ranked table of our examples, the community library (74 works plus 10 shared prompts) and what is new on GitHub right now. The ranking is about how good it looks as video (light, motion, camera). UI kits and editors that are only good to click go lower.
 2. **Pick**: the best base. One of ours: `example <name> --copy <folder>`. Someone else's repository: `fetch <owner/repo> --to <folder>`.
@@ -57,11 +57,11 @@ This line downloads from GitHub, so it needs [Git](https://git-scm.com). If npm 
 To film an example right away:
 
 ```bash
-npx github:wonseokjung/connect-ai-three example dragon-film --video dragon.mp4            # 16:9
-npx github:wonseokjung/connect-ai-three example dragon-film --video dragon-9x16.mp4 --9x16  # 9:16
+npx --allow-git=root github:wonseokjung/connect-ai-three example dragon-film --video dragon.mp4            # 16:9
+npx --allow-git=root github:wonseokjung/connect-ai-three example dragon-film --video dragon-9x16.mp4 --9x16  # 9:16
 ```
 
-To teach your agent (Claude Code, Codex, Antigravity, Cursor), paste `npx github:wonseokjung/connect-ai-three install` into its chat and ask it to install it. Then open a new chat and say one of the sentences in the table. The agent works in this order every time: find, pick, build, film, check, credit.
+To teach your agent (Claude Code, Codex, Antigravity, Cursor), paste `npx --allow-git=root github:wonseokjung/connect-ai-three install` into its chat and ask it to install it. Then open a new chat and say one of the sentences in the table. The agent works in this order every time: find, pick, build, film, check, credit.
 
 You need [Node.js](https://nodejs.org) 18 or newer and a computer with a GPU. No paid API key.
 
@@ -79,9 +79,9 @@ No screen recording. Once the page has loaded and warmed up for a few seconds, i
 - **Fetch**: `fetch <owner/repo> --to <folder>` copies only code under a cleared licence and writes the licence text and `SOURCES.md` (what was copied, what was left out and why). Nothing from the repository is run.
 
 ```bash
-npx github:wonseokjung/connect-ai-three library                         # the whole library
-npx github:wonseokjung/connect-ai-three find "neon sign" --offline       # library and our examples only
-npx github:wonseokjung/connect-ai-three fetch felixturner/hex-map-wfc --to my-island
+npx --allow-git=root github:wonseokjung/connect-ai-three library                         # the whole library
+npx --allow-git=root github:wonseokjung/connect-ai-three find "neon sign" --offline       # library and our examples only
+npx --allow-git=root github:wonseokjung/connect-ai-three fetch felixturner/hex-map-wfc --to my-island
 ```
 
 ## The community library
@@ -282,9 +282,9 @@ Pages built on the official three.js examples, from lesson 4. Every one of them 
 </table>
 
 ```bash
-npx github:wonseokjung/connect-ai-three examples           # the list
-npx github:wonseokjung/connect-ai-three example physics    # open one in your browser
-npx github:wonseokjung/connect-ai-three example physics --copy my-page   # your own copy to change
+npx --allow-git=root github:wonseokjung/connect-ai-three examples           # the list
+npx --allow-git=root github:wonseokjung/connect-ai-three example physics    # open one in your browser
+npx --allow-git=root github:wonseokjung/connect-ai-three example physics --copy my-page   # your own copy to change
 ```
 
 
@@ -330,9 +330,9 @@ Before, most sentences came out black and gold. Now it reads the sentence and pi
 ![Six results, one sentence each: pastel cafe, toy box, desert sunset, neon club, paper story, black and gold](docs/showcase/v04/moods.jpg)
 
 ```bash
-npx github:wonseokjung/connect-ai-three new "'MY SHOP' logo in a pastel cafe, slow orbit"
-npx github:wonseokjung/connect-ai-three new "neon club sign 'NIGHT CLUB'"
-npx github:wonseokjung/connect-ai-three make my-shop          # self-check, web page, video, still sheet, report
+npx --allow-git=root github:wonseokjung/connect-ai-three new "'MY SHOP' logo in a pastel cafe, slow orbit"
+npx --allow-git=root github:wonseokjung/connect-ai-three new "neon club sign 'NIGHT CLUB'"
+npx --allow-git=root github:wonseokjung/connect-ai-three make my-shop          # self-check, web page, video, still sheet, report
 ```
 
 **[Open the catalog page](https://wonseokjung.github.io/connect-ai-three/)**: a live scene you can drag at the top, all 136 items as living clips, the demos, and a prompt to copy for each one.
@@ -367,8 +367,8 @@ It does not invent one more 3D library. Like mixed martial arts took the best mo
 Node 18 or newer. macOS, Windows or Linux with a GPU.
 
 ```bash
-npx github:wonseokjung/connect-ai-three            # makes the demo scene and opens it in your browser: drag to look around
-npx github:wonseokjung/connect-ai-three install    # teaches your coding agent (Claude Code, Codex, Cursor, Antigravity) the spec and the catalog
+npx --allow-git=root github:wonseokjung/connect-ai-three            # makes the demo scene and opens it in your browser: drag to look around
+npx --allow-git=root github:wonseokjung/connect-ai-three install    # teaches your coding agent (Claude Code, Codex, Cursor, Antigravity) the spec and the catalog
 ```
 
 Then just say it to your agent:
@@ -378,9 +378,9 @@ Then just say it to your agent:
 No agent? Words still work:
 
 ```bash
-npx github:wonseokjung/connect-ai-three new "gold logo 'JANE DOE' over a night city, slow orbit, 6s"
-npx github:wonseokjung/connect-ai-three make jane-doe          # self-check, web page, video, still sheet, report
-npx github:wonseokjung/connect-ai-three make jane-doe --short --alpha   # also a 9:16 version and a transparent overlay.mov
+npx --allow-git=root github:wonseokjung/connect-ai-three new "gold logo 'JANE DOE' over a night city, slow orbit, 6s"
+npx --allow-git=root github:wonseokjung/connect-ai-three make jane-doe          # self-check, web page, video, still sheet, report
+npx --allow-git=root github:wonseokjung/connect-ai-three make jane-doe --short --alpha   # also a 9:16 version and a transparent overlay.mov
 ```
 
 What you get in `out/`:
@@ -420,9 +420,9 @@ Two small fields worth knowing: `"short": {...}` holds what should differ in the
 ### Catalog: 136 items, every one a scene that runs
 
 ```bash
-npx github:wonseokjung/connect-ai-three catalog            # the list
-npx github:wonseokjung/connect-ai-three catalog motion     # one group, with the sentence to say for each
-npx github:wonseokjung/connect-ai-three use dof my-scene   # start from an item
+npx --allow-git=root github:wonseokjung/connect-ai-three catalog            # the list
+npx --allow-git=root github:wonseokjung/connect-ai-three catalog motion     # one group, with the sentence to say for each
+npx --allow-git=root github:wonseokjung/connect-ai-three use dof my-scene   # start from an item
 ```
 
 | Group | Items | Stands on |
@@ -489,7 +489,7 @@ are derived from open fonts and stay under the SIL Open Font License ([licenses/
 Lesson 2's tool ([connect-ai-video-motion](https://github.com/wonseokjung/connect-ai-video-motion)) puts 2D graphics around you. This one adds a 3D object to the same video:
 
 ```bash
-npx github:wonseokjung/connect-ai-three on-video talk.mp4 --faces talk-video-motion/work/face.json --matte talk-video-motion/work/matte
+npx --allow-git=root github:wonseokjung/connect-ai-three on-video talk.mp4 --faces talk-video-motion/work/face.json --matte talk-video-motion/work/matte
 ```
 
 It makes a transparent 3D layer over your footage and never touches your pixels. `face.json` and the `matte` folder
@@ -519,7 +519,7 @@ import {ConnectScene} from 'connect-ai-three/src/adapters/r3f';
 </Canvas>
 ```
 
-The same component works inside Remotion's `<ThreeCanvas>` (`npx github:wonseokjung/connect-ai-three video my-scene --r3f`).
+The same component works inside Remotion's `<ThreeCanvas>` (`npx --allow-git=root github:wonseokjung/connect-ai-three video my-scene --r3f`).
 
 ### Commands
 
@@ -532,7 +532,7 @@ The same component works inside Remotion's `<ThreeCanvas>` (`npx github:wonseokj
 | `example <name>` | opens one in your browser. `--copy <folder>` writes your own copy, `--port`, `--video out.mp4` films it |
 | `film <folder>` | films any page in a folder. `--9x16`, `--4k`, `--seconds`, `--orbit`, `--no-camera`, `--out` |
 | `smoke [names]` | opens examples in headless Chrome: console errors, draw calls, colours |
-| `npx github:wonseokjung/connect-ai-three` | demo scene, opened in the browser |
+| `npx --allow-git=root github:wonseokjung/connect-ai-three` | demo scene, opened in the browser |
 | `new "<words>"` | first `scene.json` from words (English or Korean), no AI needed |
 | `make [folder]` | check, web page, video, sheet, report. `--short`, `--alpha`, `--force` |
 | `web [folder]` | only the page. `--serve` serves it on localhost, `--no-inline` keeps assets as files |
@@ -564,7 +564,7 @@ Built on three.js and the projects listed in [NOTICE.md](NOTICE.md), each with v
 <!-- team:start -->
 ## CONNECT AI LAB's 14 AI agents · ELDO Browser
 
-I build AI agents in the open, one by one: agents become a team, and teams become an AI company. Grab the one you need, or install all 14 with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx github:wonseokjung/eldo`).
+I build AI agents in the open, one by one: agents become a team, and teams become an AI company. Grab the one you need, or install all 14 with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx --allow-git=root github:wonseokjung/eldo`).
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO Browser · Open-Source Hub</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">The free Browser for AI Agents (Apple Notarized macOS &amp; Windows). Sign in once; AI agents work in isolated gold spaces and hand off auth and payments to you.</td></tr>

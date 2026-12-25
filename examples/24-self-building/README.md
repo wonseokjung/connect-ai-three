@@ -19,19 +19,19 @@ An architecture page whose hero is a real 3D building going up: foundation stone
 ## Run it
 
 ```bash
-npx github:wonseokjung/connect-ai-three example self-building
+npx --allow-git=root github:wonseokjung/connect-ai-three example self-building
 ```
 
 Make it a video (MP4 H.264, BT.709, frame-exact, 1920x1080; add `--9x16` for a vertical one, `--4k` for 3840x2160):
 
 ```bash
-npx github:wonseokjung/connect-ai-three example self-building --video self-building.mp4
+npx --allow-git=root github:wonseokjung/connect-ai-three example self-building --video self-building.mp4
 ```
 
 Your own copy to change (three.js then comes from a pinned CDN, so any static server works):
 
 ```bash
-npx github:wonseokjung/connect-ai-three example self-building --copy my-self-building
+npx --allow-git=root github:wonseokjung/connect-ai-three example self-building --copy my-self-building
 ```
 
 ## Where it comes from

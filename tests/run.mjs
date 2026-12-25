@@ -680,6 +680,18 @@ test('film: the browser stays in the kit, the folder you film from gets only the
   ok(r.status === 0, (r.stdout + r.stderr).slice(-600));
   eq(left, ['me.jpg', 'me.mp4']);
 }, {browser: true});
+test('every GitHub command we show opens on npm 12 too (--allow-git=root)', () => {
+  const bare = [];
+  const look = (d) => { for (const e of fs.readdirSync(d, {withFileTypes: true})) {
+    const f = path.join(d, e.name);
+    if (/^(\.|node_modules$|tests$|CHANGELOG)/.test(e.name)) continue;
+    if (e.isDirectory()) look(f);
+    else if (/\.(md|mjs|js|json|html)$/.test(e.name) && /npx(<\/i>|\.cmd)?( -y| --yes)? github:/.test(fs.readFileSync(f, 'utf8'))) bare.push(path.relative(KIT, f));
+  } };
+  look(KIT);
+  ok(!bare.length, bare.join(', '));
+});
+
 test('video: a rendered mp4 is yuv420p, tv range, BT.709, and a known colour comes back', async () => {
   const {renderVideo} = await import('../lib/render.mjs');
   const dir = tmpProject();

@@ -49,9 +49,9 @@ started from MIT, Apache-2.0 or CC0 code named in its folder, and ships only CC0
 | 27 | [black-hole-music](27-black-hole-music/) | Make a 3D audio visualizer in one page: a black hole with a glowing accretion disk and gravitational lensing, stars around it, and particles that pulse to the beat of an EDM track called SINGULARITY. Make the music in code, start it with a play button, and let the disk flare when the drop hits. |
 
 ```bash
-npx github:wonseokjung/connect-ai-three examples          # the list
-npx github:wonseokjung/connect-ai-three example physics   # open one
-npx github:wonseokjung/connect-ai-three example caustic-water --video water.mp4 --9x16   # film one
+npx --allow-git=root github:wonseokjung/connect-ai-three examples          # the list
+npx --allow-git=root github:wonseokjung/connect-ai-three example physics   # open one
+npx --allow-git=root github:wonseokjung/connect-ai-three example caustic-water --video water.mp4 --9x16   # film one
 ```
 
 The old scene.json examples (one file of JSON per scene, made into video) are in [scene-json/](scene-json/).

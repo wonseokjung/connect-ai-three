@@ -42,10 +42,10 @@
 ## 한 문장에서 영상까지
 
 ```bash
-npx github:wonseokjung/connect-ai-three find "우리 리조트 영상, 노을 진 바다 위를 천천히 날아가게"
+npx --allow-git=root github:wonseokjung/connect-ai-three find "우리 리조트 영상, 노을 진 바다 위를 천천히 날아가게"
 ```
 
-GitHub에서 바로 내려받는 명령이라 [Git](https://git-scm.com)이 깔려 있어야 해요. npm 12에서 `EALLOWGIT` 오류가 나오면 이 한 번만 허용해 주세요: `npx --allow-git=root github:wonseokjung/connect-ai-three install`
+GitHub에서 바로 내려받는 명령이라 [Git](https://git-scm.com)이 깔려 있어야 해요.
 
 1. **찾기**: 우리 예제, 커뮤니티 작품 모음(74개 + 공개 프롬프트 10개), 최근 GitHub에 새로 올라온 것까지 한 표로 순위를 매겨요. 순위 기준은 영상으로 찍었을 때 얼마나 멋진지(빛, 움직임, 카메라)예요. 눌러 봐야 좋은 UI 키트나 에디터는 아래로 가요.
 2. **고르기**: 제일 좋은 출발점을 하나 골라요. 우리 예제면 `example <이름> --copy <폴더>`, 남의 저장소면 `fetch <소유자/저장소> --to <폴더>`로 가져와요.
@@ -57,11 +57,11 @@ GitHub에서 바로 내려받는 명령이라 [Git](https://git-scm.com)이 깔�
 예제 하나를 바로 영상으로 뽑아 보려면 이렇게 해요.
 
 ```bash
-npx github:wonseokjung/connect-ai-three example dragon-film --video dragon.mp4            # 16:9
-npx github:wonseokjung/connect-ai-three example dragon-film --video dragon-9x16.mp4 --9x16  # 9:16
+npx --allow-git=root github:wonseokjung/connect-ai-three example dragon-film --video dragon.mp4            # 16:9
+npx --allow-git=root github:wonseokjung/connect-ai-three example dragon-film --video dragon-9x16.mp4 --9x16  # 9:16
 ```
 
-에이전트(Claude Code, Codex, Antigravity, Cursor)한테 가르치려면 `npx github:wonseokjung/connect-ai-three install`을 붙여 넣고 설치해 달라고 하세요. 그다음 새 채팅에서 위 표의 문장 하나를 말하면 돼요. 에이전트는 이 순서(찾기, 고르기, 만들기, 영상 뽑기, 검사, 출처)대로 일해요.
+에이전트(Claude Code, Codex, Antigravity, Cursor)한테 가르치려면 `npx --allow-git=root github:wonseokjung/connect-ai-three install`을 붙여 넣고 설치해 달라고 하세요. 그다음 새 채팅에서 위 표의 문장 하나를 말하면 돼요. 에이전트는 이 순서(찾기, 고르기, 만들기, 영상 뽑기, 검사, 출처)대로 일해요.
 
 [Node.js](https://nodejs.org) 18 이상이랑 GPU 있는 컴퓨터면 돼요. 유료 API 키는 필요 없어요.
 
@@ -79,9 +79,9 @@ npx github:wonseokjung/connect-ai-three example dragon-film --video dragon-9x16.
 - **가져오기**: `fetch <소유자/저장소> --to <폴더>`는 라이선스 검사를 통과한 코드만 복사하고, 라이선스 원문 파일을 같이 넣은 다음 복사한 것과 뺀 것, 그 이유를 `SOURCES.md`에 적어 줘요. 가져온 저장소 안의 스크립트는 하나도 실행하지 않아요.
 
 ```bash
-npx github:wonseokjung/connect-ai-three library                      # 작품 모음 전체
-npx github:wonseokjung/connect-ai-three find "네온 간판" --offline    # 작품 모음이랑 우리 예제만
-npx github:wonseokjung/connect-ai-three fetch felixturner/hex-map-wfc --to my-island
+npx --allow-git=root github:wonseokjung/connect-ai-three library                      # 작품 모음 전체
+npx --allow-git=root github:wonseokjung/connect-ai-three find "네온 간판" --offline    # 작품 모음이랑 우리 예제만
+npx --allow-git=root github:wonseokjung/connect-ai-three fetch felixturner/hex-map-wfc --to my-island
 ```
 
 ## 커뮤니티 작품 모음
@@ -282,9 +282,9 @@ npx github:wonseokjung/connect-ai-three fetch felixturner/hex-map-wfc --to my-is
 </table>
 
 ```bash
-npx github:wonseokjung/connect-ai-three examples           # 목록
-npx github:wonseokjung/connect-ai-three example physics    # 하나 골라서 브라우저로 열기
-npx github:wonseokjung/connect-ai-three example physics --copy my-page   # 고쳐 쓸 복사본 만들기
+npx --allow-git=root github:wonseokjung/connect-ai-three examples           # 목록
+npx --allow-git=root github:wonseokjung/connect-ai-three example physics    # 하나 골라서 브라우저로 열기
+npx --allow-git=root github:wonseokjung/connect-ai-three example physics --copy my-page   # 고쳐 쓸 복사본 만들기
 ```
 
 | | 예제 | AI한테 이렇게 말해요 |
@@ -328,9 +328,9 @@ Quaternius, Khronos)예요. 폴더마다 출처가 적혀 있고, 전체 목록�
 ![한 문장씩 넣은 결과 여섯 개: 파스텔 카페, 장난감 상자, 노을 사막, 네온 클럽, 종이 동화, 블랙 앤 골드](docs/showcase/v04/moods.jpg)
 
 ```bash
-npx github:wonseokjung/connect-ai-three new "'MY SHOP' logo in a pastel cafe, slow orbit"
-npx github:wonseokjung/connect-ai-three new "노을 지는 사막 위 'SUNSET'"
-npx github:wonseokjung/connect-ai-three make my-shop          # 검사, 웹 페이지, 영상, 스틸 시트, 보고서
+npx --allow-git=root github:wonseokjung/connect-ai-three new "'MY SHOP' logo in a pastel cafe, slow orbit"
+npx --allow-git=root github:wonseokjung/connect-ai-three new "노을 지는 사막 위 'SUNSET'"
+npx --allow-git=root github:wonseokjung/connect-ai-three make my-shop          # 검사, 웹 페이지, 영상, 스틸 시트, 보고서
 ```
 
 **[카탈로그 페이지 열기](https://wonseokjung.github.io/connect-ai-three/)**: 맨 위에 직접 끌어 돌리는 살아 있는 장면, 136개 항목이 전부 살아 있는 클립으로, 완성 데모와 항목마다 복사해 쓰는 한 줄 지시문이 있어요.
@@ -353,8 +353,8 @@ npx github:wonseokjung/connect-ai-three make my-shop          # 검사, 웹 페�
 Node 18 이상. GPU 가 있는 macOS, Windows, Linux.
 
 ```bash
-npx github:wonseokjung/connect-ai-three            # 데모 장면을 만들어 브라우저에서 열어요: 끌어서 둘러보세요
-npx github:wonseokjung/connect-ai-three install    # 코딩 에이전트(Claude Code, Codex, Cursor, Antigravity)에 규격과 카탈로그를 알려 줘요
+npx --allow-git=root github:wonseokjung/connect-ai-three            # 데모 장면을 만들어 브라우저에서 열어요: 끌어서 둘러보세요
+npx --allow-git=root github:wonseokjung/connect-ai-three install    # 코딩 에이전트(Claude Code, Codex, Cursor, Antigravity)에 규격과 카탈로그를 알려 줘요
 ```
 
 그다음 에이전트에게 말로 부탁해요.
@@ -364,9 +364,9 @@ npx github:wonseokjung/connect-ai-three install    # 코딩 에이전트(Claude 
 에이전트가 없어도 말로 돼요(한국어도 알아들어요).
 
 ```bash
-npx github:wonseokjung/connect-ai-three new "밤 도시 위에 금색 로고 'JANE DOE', 천천히 도는 카메라, 6초"
-npx github:wonseokjung/connect-ai-three make jane-doe                    # 검사, 웹 페이지, 영상, 스틸 시트, 보고서
-npx github:wonseokjung/connect-ai-three make jane-doe --short --alpha    # 세로 9:16 과 투명 배경 overlay.mov 도 함께
+npx --allow-git=root github:wonseokjung/connect-ai-three new "밤 도시 위에 금색 로고 'JANE DOE', 천천히 도는 카메라, 6초"
+npx --allow-git=root github:wonseokjung/connect-ai-three make jane-doe                    # 검사, 웹 페이지, 영상, 스틸 시트, 보고서
+npx --allow-git=root github:wonseokjung/connect-ai-three make jane-doe --short --alpha    # 세로 9:16 과 투명 배경 overlay.mov 도 함께
 ```
 
 `out/` 에 생기는 것:
@@ -406,9 +406,9 @@ npx github:wonseokjung/connect-ai-three make jane-doe --short --alpha    # 세�
 ### 카탈로그: 136개, 전부 실제로 도는 장면
 
 ```bash
-npx github:wonseokjung/connect-ai-three catalog            # 목록
-npx github:wonseokjung/connect-ai-three catalog motion     # 한 묶음만, 항목마다 말로 부탁하는 문장과 함께
-npx github:wonseokjung/connect-ai-three use dof my-scene   # 항목 하나에서 시작
+npx --allow-git=root github:wonseokjung/connect-ai-three catalog            # 목록
+npx --allow-git=root github:wonseokjung/connect-ai-three catalog motion     # 한 묶음만, 항목마다 말로 부탁하는 문장과 함께
+npx --allow-git=root github:wonseokjung/connect-ai-three use dof my-scene   # 항목 하나에서 시작
 ```
 
 | 묶음 | 항목 | 딛고 선 것 |
@@ -470,7 +470,7 @@ npx github:wonseokjung/connect-ai-three use dof my-scene   # 항목 하나에서
 2강의 도구([connect-ai-video-motion](https://github.com/wonseokjung/connect-ai-video-motion))가 내 주변에 2D 그래픽을 올렸다면, 이 도구는 같은 영상에 3D 물체를 올려요.
 
 ```bash
-npx github:wonseokjung/connect-ai-three on-video talk.mp4 --faces talk-video-motion/work/face.json --matte talk-video-motion/work/matte
+npx --allow-git=root github:wonseokjung/connect-ai-three on-video talk.mp4 --faces talk-video-motion/work/face.json --matte talk-video-motion/work/matte
 ```
 
 영상 위에 투명한 3D 층을 올릴 뿐, 내 픽셀은 건드리지 않아요. `face.json` 과 `matte` 폴더는 connect-ai-video-motion 이 그 영상을 분석하며 만든 거예요(매트는 프레임마다 한 장인 흑백 그림, 흰색이 사람. macOS 에서는 Apple Vision 이 만들어서 내려받을 게 없어요).
@@ -503,7 +503,7 @@ three.js와 [NOTICE.md](NOTICE.md)에 적은 프로젝트들 위에 만들었어
 <!-- team:start -->
 ## CONNECT AI LAB의 AI 에이전트들 (14개) · ELDO 브라우저
 
-AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 에이전트가 모이면 팀이 되고, 팀이 모이면 AI 기업이 돼요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 14개 전체를 한 번에 설치할 수 있어요 (`npx github:wonseokjung/eldo`).
+AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 에이전트가 모이면 팀이 되고, 팀이 모이면 AI 기업이 돼요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 14개 전체를 한 번에 설치할 수 있어요 (`npx --allow-git=root github:wonseokjung/eldo`).
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO 브라우저 · 통합 허브</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">AI 에이전트가 일하는 무료 브라우저(macOS 공증 · Windows). 로그인은 한 번, 실행은 AI 에이전트가 맡고 결제와 인증은 대표님께 넘겨요.</td></tr>

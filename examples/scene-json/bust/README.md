@@ -8,7 +8,7 @@ Say it to your agent:
 
 Make it, in a copy of this repo:
 
-    npx github:wonseokjung/connect-ai-three make examples/bust --short
+    npx --allow-git=root github:wonseokjung/connect-ai-three make examples/bust --short
 
 You get `out/web/index.html` (one file, the model inside), `out/video.mp4`, `out/short_9x16.mp4`, a still sheet and the check report.
 The marble is calmed with `"surface": {"roughness": 1, "brightness": 1.45}` on the `gltf`, and `grade` with `whites` 0.95 keeps the light parts soft.

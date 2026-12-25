@@ -8,6 +8,6 @@ Say it to your agent:
 
 Make the page, in a copy of this repo:
 
-    npx github:wonseokjung/connect-ai-three web examples/interactive-hero
+    npx --allow-git=root github:wonseokjung/connect-ai-three web examples/interactive-hero
 
 The camera leans to the pointer, things lift on hover and spin on click. The small ring in the video is the `pointerScript` in the file: it plays the same moves so the video can show them.

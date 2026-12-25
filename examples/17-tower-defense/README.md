@@ -19,19 +19,19 @@ A 3D isometric tower defense that plays itself: an AI commander builds and upgra
 ## Run it
 
 ```bash
-npx github:wonseokjung/connect-ai-three example tower-defense
+npx --allow-git=root github:wonseokjung/connect-ai-three example tower-defense
 ```
 
 Make it a video (MP4 H.264, BT.709, frame-exact, 1920x1080; add `--9x16` for a vertical one, `--4k` for 3840x2160):
 
 ```bash
-npx github:wonseokjung/connect-ai-three example tower-defense --video tower-defense.mp4
+npx --allow-git=root github:wonseokjung/connect-ai-three example tower-defense --video tower-defense.mp4
 ```
 
 Your own copy to change (three.js then comes from a pinned CDN, so any static server works):
 
 ```bash
-npx github:wonseokjung/connect-ai-three example tower-defense --copy my-tower-defense
+npx --allow-git=root github:wonseokjung/connect-ai-three example tower-defense --copy my-tower-defense
 ```
 
 ## Where it comes from
