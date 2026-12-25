@@ -692,6 +692,27 @@ test('every GitHub command we show opens on npm 12 too (--allow-git=root)', () =
   ok(!bare.length, bare.join(', '));
 });
 
+test('film: a still product with a slow camera (12 degrees in 8 s) passes the self-check, the same scene without it does not', async () => {
+  const {filmPage} = await import('../lib/film.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'c3-slow-'));
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!doctype html><script type="importmap">{"imports":{"three":"../_three/build/three.module.js"}}</script><style>body{margin:0}</style><body><script type="module">
+import * as T from 'three';
+const r = new T.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); r.setSize(innerWidth, innerHeight); document.body.append(r.domElement);
+const s = new T.Scene(), c = new T.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 100); s.background = new T.Color(0x14110d); c.position.set(0, 1.4, 7); c.lookAt(0, 0, 0);
+const sun = new T.DirectionalLight(0xffffff, 3); sun.position.set(3, 5, 4); s.add(sun, new T.AmbientLight(0xffffff, 0.5));
+const gold = new T.MeshStandardMaterial({color: 0xd6a95a, roughness: 0.4, metalness: 0.2});
+s.add(new T.Mesh(new T.TorusGeometry(1.2, 0.18, 32, 96), gold), new T.Mesh(new T.BoxGeometry(0.8, 0.8, 0.8), gold));
+window.EXAMPLE = {ready: false, camera: c, renderer: r};
+(function loop() { r.render(s, c); window.EXAMPLE.ready = true; requestAnimationFrame(loop); })();
+</script>`);
+  const film = (seconds, camera) => filmPage({dir}, {out: path.join(dir, 'a.mp4'), seconds, wait: 0.5, camera});
+  const slow = await film(8, {type: 'orbit', degrees: 12});
+  eq([slow.check.problems, slow.errors], [[], []], 'a slow orbit');
+  const still = await film(2, false);
+  eq(still.check.problems, ['59 of 59 frames do not move'], 'no camera move');
+  fs.rmSync(dir, {recursive: true, force: true});
+}, {browser: true});
+
 test('video: a rendered mp4 is yuv420p, tv range, BT.709, and a known colour comes back', async () => {
   const {renderVideo} = await import('../lib/render.mjs');
   const dir = tmpProject();
