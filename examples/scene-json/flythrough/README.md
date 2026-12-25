@@ -13,4 +13,4 @@ Make it, in a copy of this repo:
 
 The camera stops at each pedestal with `shots`. With three detailed models the check counts 434 draw calls and lists that under "worth a look".
 
-Models and HDRI: Poly Haven, CC0 ([licenses/assets.md](../../licenses/assets.md)).
+Models and HDRI: Poly Haven, CC0 ([licenses/assets.md](../../../licenses/assets.md)).

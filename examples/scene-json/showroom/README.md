@@ -13,4 +13,4 @@ Make it, in a copy of this repo:
 You get `out/web/index.html` (one file, the model inside), `out/video.mp4`, `out/short_9x16.mp4`, a still sheet and the check report.
 Soft dark pools (`contact`) under the stage and the toys keep them on the floor instead of floating.
 
-Model and HDRI: Poly Haven, CC0 ([licenses/assets.md](../../licenses/assets.md)).
+Model and HDRI: Poly Haven, CC0 ([licenses/assets.md](../../../licenses/assets.md)).

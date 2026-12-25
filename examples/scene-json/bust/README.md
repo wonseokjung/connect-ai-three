@@ -13,4 +13,4 @@ Make it, in a copy of this repo:
 You get `out/web/index.html` (one file, the model inside), `out/video.mp4`, `out/short_9x16.mp4`, a still sheet and the check report.
 The marble is calmed with `"surface": {"roughness": 1, "brightness": 1.45}` on the `gltf`, and `grade` with `whites` 0.95 keeps the light parts soft.
 
-Model and HDRI: Poly Haven, CC0 ([licenses/assets.md](../../licenses/assets.md)).
+Model and HDRI: Poly Haven, CC0 ([licenses/assets.md](../../../licenses/assets.md)).
