@@ -1,0 +1,7 @@
+# What "npx github:..." downloads is this repository as one archive. The web page and the preview clips are for GitHub only:
+# leaving them out makes the first run several times faster. A git clone still has everything.
+/docs export-ignore
+preview.jpg export-ignore
+preview.mp4 export-ignore
+preview.webp export-ignore
+preview-9x16.mp4 export-ignore
