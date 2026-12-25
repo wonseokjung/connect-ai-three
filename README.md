@@ -45,6 +45,8 @@ The 15 below come from the community: 12 works from X, licence-checked and adapt
 npx github:wonseokjung/connect-ai-three find "a resort film, flying slowly over the sea at golden hour"
 ```
 
+This line downloads from GitHub, so it needs [Git](https://git-scm.com). If npm 12 answers `EALLOWGIT`, allow this one download: `npx --allow-git=root github:wonseokjung/connect-ai-three install`.
+
 1. **Find**: one ranked table of our examples, the community library (74 works plus 10 shared prompts) and what is new on GitHub right now. The ranking is about how good it looks as video (light, motion, camera). UI kits and editors that are only good to click go lower.
 2. **Pick**: the best base. One of ours: `example <name> --copy <folder>`. Someone else's repository: `fetch <owner/repo> --to <folder>`.
 3. **Build**: your name, your product, your colours. The author's structure and comments stay. Titles stay inside the title-safe area in 16:9 and 9:16.

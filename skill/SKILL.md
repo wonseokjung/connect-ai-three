@@ -20,7 +20,7 @@ Every request ends in a VIDEO. The web page is the stage; the video is what you 
 
 ## The flow, on every prompt
 
-1. **Rank what exists for this sentence.** Run `npx github:wonseokjung/connect-ai-three find "<the user's sentence>"`.
+1. **Rank what exists for this sentence.** Run `npx github:wonseokjung/connect-ai-three find "<the user's sentence>"`. If npm 12 answers `EALLOWGIT`, run it as `npx --allow-git=root github:wonseokjung/connect-ai-three`.
    It ranks our examples, the community library (`catalog/community.json`: 74 licence-checked works in 10
    categories + 10 shared prompts) and fresh GitHub finds (GitHub-only mode, no browser). Rank by how good it will look
    AS VIDEO: light, motion, a camera path. Things that are only good to click (UI kits, editors, dashboards) go lower.
