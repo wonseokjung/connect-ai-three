@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {KIT, KIT_NAME, VERSION, readJson} from '../lib/paths.mjs';
+import {KIT, KIT_NAME, RUN_CMD, VERSION, readJson} from '../lib/paths.mjs';
 import {loadIndex} from '../lib/catalog.mjs';
 import {buildWeb} from '../lib/web.mjs';
 
@@ -94,7 +94,7 @@ const data = JSON.stringify({items: items.map(({spec, ...m}) => m), specs: Objec
 const sampleSpec = JSON.stringify({name: 'my-name', duration: 6, look: 'connect-night-city', camera: {position: [0, 1.5, 9], target: [0, 0.5, 0], fov: 30, motion: [{type: 'dolly', from: 1, to: 0.8, dur: 6}]}, objects: [{id: 'floor', type: 'floor', kind: 'mirror', dim: 0.84}, {id: 'name', type: 'wordmark', text: 'MY NAME', font: 'sans', split: true, position: [0, 0.22, 0], motion: [{type: 'stagger', at: 0.5, kind: 'rise'}]}, {id: 'camera', type: 'cinema-camera', tripod: true, position: [3, 0, -1]}], addPost: [{type: 'dof', aperture: 0.0003}], interact: ['parallax', 'orbit']}, null, 1).replace(/\n\s+(-?[\d.]+),?(?=\n)/g, (m) => ' ' + m.trim()).replace(/\[ /g, '[').replace(/\n\s*\]/g, ']');
 
 const demoCards = demos.map((d) => `    <div class="demo${d.id === 'explainer-fly' ? ' wide' : ''}"><video data-src="media/${d.id}.mp4" poster="media/${d.id}.jpg" muted loop playsinline preload="none"${d.id === 'on-my-video' ? ' controls' : ''}></video><div class="txt"><h3>${esc(d.title)}</h3><p>${esc(d.about)}</p><p class="say">${esc(d.prompt)}</p><button class="btn" data-copy="${esc(d.prompt)}">Copy prompt</button>${d.id === 'logo-night-city' || d.id === 'interactive-hero' ? ` <a class="btn ghost" href="live/${d.id}.html" target="_blank" rel="noopener">Open live page</a>` : ''}</div></div>`);
-if (hasShort) demoCards.splice(1, 0, `    <div class="demo tall"><video data-src="media/short.mp4" muted loop playsinline preload="none"></video><div class="txt"><h3>The same file, vertical</h3><p>Add <code>--short</code> and the scene also renders 9:16. Nothing is re-laid out by hand: the camera steps back until the picture designed for 16:9 fits the narrow frame, and the self-check tells you if something is still cut off.</p><p class="say">npx ${KIT_NAME} make my-scene --short --alpha</p><button class="btn" data-copy="npx ${KIT_NAME} make my-scene --short --alpha">Copy command</button></div></div>`);
+if (hasShort) demoCards.splice(1, 0, `    <div class="demo tall"><video data-src="media/short.mp4" muted loop playsinline preload="none"></video><div class="txt"><h3>The same file, vertical</h3><p>Add <code>--short</code> and the scene also renders 9:16. Nothing is re-laid out by hand: the camera steps back until the picture designed for 16:9 fits the narrow frame, and the self-check tells you if something is still cut off.</p><p class="say">${RUN_CMD} make my-scene --short --alpha</p><button class="btn" data-copy="${RUN_CMD} make my-scene --short --alpha">Copy command</button></div></div>`);
 const demoHtml = demoCards.join('\n');
 
 const html = `<!doctype html>
@@ -245,7 +245,7 @@ footer .l{display:flex;gap:22px;flex-wrap:wrap}
     <div class="r">
       <p class="lede">A tool for one job: your sentence becomes a 3D scene that runs on a web page and renders as video, also behind you in your own footage. One small file, checked before it reaches you.</p>
       <p class="lede ko">CONNECT AI LAB 이 만든 오픈소스. 말로 부탁하면 three.js 장면이 나옵니다. 규격 하나로 웹 페이지와 영상을 함께 만들고, 내 영상에서는 내 뒤로 지나가며, 넘겨주기 전에 스스로 검사합니다.</p>
-      <div class="cmd"><code id="npx">npx ${KIT_NAME}</code><button class="copy" data-copy="npx ${KIT_NAME}">Copy</button></div>
+      <div class="cmd"><code id="npx">${RUN_CMD}</code><button class="copy" data-copy="${RUN_CMD}">Copy</button></div>
     </div>
   </div>
   <div class="facts"><span><b>${N}</b> catalog items, all playing below</span><span><b>1</b> scene.json → web page + video</span><span><b>11</b> studio props + <b>6</b> typefaces built in</span><span>MIT · v${VERSION}</span></div>
@@ -294,9 +294,9 @@ ${demoHtml}
 <section id="run">
   <div class="sec-head"><div><div class="caps gold">Run it</div><h2>Three lines to <em>your own scene.</em></h2></div><p>Node 18 or newer. Works with Claude Code, Codex, Cursor and Antigravity, or with no agent at all.</p></div>
   <div class="cmds">
-    <div><div class="cmd"><code>npx ${KIT_NAME}</code><button class="copy" data-copy="npx ${KIT_NAME}">Copy</button></div><small>Makes the demo scene and opens it in your browser.</small></div>
-    <div><div class="cmd"><code>npx ${KIT_NAME} install</code><button class="copy" data-copy="npx ${KIT_NAME} install">Copy</button></div><small>Adds the skill to your coding agent. Then just say what you want to see.</small></div>
-    <div><div class="cmd"><code>npx ${KIT_NAME} make my-scene --short</code><button class="copy" data-copy="npx ${KIT_NAME} make my-scene --short">Copy</button></div><small>Self-check, web page, video, a 9:16 version, still sheet and report.</small></div>
+    <div><div class="cmd"><code>${RUN_CMD}</code><button class="copy" data-copy="${RUN_CMD}">Copy</button></div><small>Makes the demo scene and opens it in your browser.</small></div>
+    <div><div class="cmd"><code>${RUN_CMD} install</code><button class="copy" data-copy="${RUN_CMD} install">Copy</button></div><small>Adds the skill to your coding agent. Then just say what you want to see.</small></div>
+    <div><div class="cmd"><code>${RUN_CMD} make my-scene --short</code><button class="copy" data-copy="${RUN_CMD} make my-scene --short">Copy</button></div><small>Self-check, web page, video, a 9:16 version, still sheet and report.</small></div>
   </div>
 </section>
 

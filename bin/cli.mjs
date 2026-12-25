@@ -35,7 +35,7 @@ version, films it frame by frame in 16:9 and 9:16, checks it and credits the aut
   ${RUN_CMD} library [category]    the community library: viral link, repo, licence, assets
   ${RUN_CMD} fetch owner/repo --to <folder>
                                          copy only licence-cleared code, with the licence text and SOURCES.md
-  ${RUN_CMD} examples              the 25 ready examples (13 from three.js, 12 from the community)
+  ${RUN_CMD} examples              the 28 ready examples (three.js, the community, shared prompts)
   ${RUN_CMD} example <name>        open one in your browser   --copy <folder>: your own copy to edit
   ${RUN_CMD} example <name> --video out.mp4 [--9x16] [--4k] [--seconds 8] [--orbit 30]
                                          film it frame by frame: H.264 yuv420p BT.709, then the self-check
@@ -284,7 +284,7 @@ async function main() {
   if (cmd === 'use') {
     const {findItem} = await import('../lib/catalog.mjs');
     const it = findItem(pos[1] || '');
-    if (!it) return log(`no catalog item "${pos[1] || ''}". List them: ${KIT_NAME} catalog`), (process.exitCode = 1);
+    if (!it) return log(`no catalog item "${pos[1] || ''}". List them: ${RUN_CMD} catalog`), (process.exitCode = 1);
     const dir = path.resolve(pos[2] || opt('dir') || it.id);
     const P = projectPaths(dir);
     if (fs.existsSync(P.spec) && !flag('force')) return log(`${P.spec} exists (add --force to replace it)`), (process.exitCode = 1);

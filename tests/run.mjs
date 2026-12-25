@@ -565,6 +565,29 @@ test('web: one html file, only the adapters the spec uses', async () => {
   ok(/rapier/i.test(html2) && b.inlined && html2.includes('data:model/gltf-binary;base64,') && b.needs.includes('font:bold') && html2.includes('CAL Sans Bold') && !html2.includes('CAL Serif'), 'adapters and assets inlined when used');
   fs.rmSync(dir, {recursive: true, force: true});
 });
+test('open: a computer without a browser opener (Linux server, WSL) keeps running', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'c3-open-'));
+  const pre = path.join(dir, 'linux.mjs');
+  fs.writeFileSync(pre, "Object.defineProperty(process, 'platform', {value: 'linux'});\n");
+  const env = {...process.env, PATH: dir};
+  delete env.CI;
+  const p = spawn(process.execPath, ['--import', pathToFileURL(pre).href, path.join(KIT, 'bin', 'cli.mjs'), 'example', 'physics', '--port', '4188'], {env});
+  let err = '';
+  p.stderr.on('data', (d) => (err += d));
+  const code = await new Promise((r) => { p.on('exit', (c) => r(c)); setTimeout(() => r('serving'), 4000); });
+  p.kill();
+  fs.rmSync(dir, {recursive: true, force: true});
+  eq(code, 'serving', err.slice(-300));
+});
+test('public text: every npx command names a place that has our code', () => {
+  // "npx connect-ai-three" would run whatever package someone registers on npm under that name
+  const bad = [];
+  for (const f of ['README.md', 'README.ko.md', 'docs/index.html', 'tools/make-docs.mjs', 'skill/SKILL.md']) {
+    if (!fs.existsSync(path.join(KIT, f))) continue;
+    for (const m of fs.readFileSync(path.join(KIT, f), 'utf8').matchAll(/npx (?:-y )?(?:connect-ai-three|\$\{KIT_NAME\})\S*/g)) bad.push(`${f}: ${m[0]}`);
+  }
+  eq(bad, []);
+});
 test('package: no private paths, mail addresses or keys in the files we ship', () => {
   const pkg = readJson(path.join(KIT, 'package.json'));
   const bad = [];
