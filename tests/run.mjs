@@ -14,9 +14,10 @@ import {scanCatalog, loadIndex} from '../lib/catalog.mjs';
 import {installSkill, removeSkill} from '../lib/install.mjs';
 import {assetRefs, materialize, isDraco, dracoDir} from '../lib/project.mjs';
 import {listExamples, exampleProblems, copyExample, resolveUrl, findExample} from '../lib/examples.mjs';
-import {spawnSync} from 'node:child_process';
+import {spawn, spawnSync} from 'node:child_process';
 import zlib from 'node:zlib';
-import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
+import {ffmpegPath, BT709_OUT} from '../lib/film.mjs';
 
 const fast = process.argv.includes('--fast');
 let pass = 0, fail = 0;
@@ -338,9 +339,30 @@ test('examples: a copy loads three.js from the pinned CDN and runs without the k
   ok(threw, 'never writes into a folder that is not empty');
   fs.rmSync(path.dirname(to), {recursive: true, force: true});
 });
+// Windows and Linux carry an ABI suffix in the package name (compositor-win32-x64-msvc, compositor-linux-x64-gnu).
+// A child process pretends to be that computer, so this runs everywhere and needs no Windows binary.
+test('film: ffmpeg is found on Windows and Linux, not only on a Mac', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'c3-plat-'));
+  const ask = path.join(dir, 'ask.mjs');
+  fs.writeFileSync(ask, `import Module from 'node:module';
+const load = Module._load;
+Module._load = function (id, ...rest) { const m = /^@remotion\\/compositor-(.+)$/.exec(id); return m ? {dir: '/pkg/' + m[1]} : load.call(this, id, ...rest); };
+const {ffmpegPath, ffprobePath} = await import(${JSON.stringify(pathToFileURL(path.join(KIT, 'lib', 'film.mjs')).href)});
+const as = (platform, arch) => { Object.defineProperty(process, 'platform', {value: platform}); Object.defineProperty(process, 'arch', {value: arch}); process.report.getReport = () => ({header: {glibcVersionRuntime: '2.39'}}); return [ffmpegPath(), ffprobePath()].map((p) => p.replace(/\\\\/g, '/')); };
+console.log(JSON.stringify({win: as('win32', 'x64'), linux: as('linux', 'x64'), mac: as('darwin', 'arm64')}));
+process.exit(0);
+`);
+  const r = spawnSync(process.execPath, [ask], {encoding: 'utf8', cwd: KIT});
+  fs.rmSync(dir, {recursive: true, force: true});
+  ok(r.status === 0, String(r.stderr).slice(-600));
+  const j = JSON.parse(r.stdout.trim().split('\n').pop());
+  eq(j.win, ['/pkg/win32-x64-msvc/ffmpeg.exe', '/pkg/win32-x64-msvc/ffprobe.exe'], 'Windows');
+  eq(j.linux, ['/pkg/linux-x64-gnu/ffmpeg', '/pkg/linux-x64-gnu/ffprobe'], 'Linux');
+  eq(j.mac, ['/pkg/darwin-arm64/ffmpeg', '/pkg/darwin-arm64/ffprobe'], 'Mac');
+});
 // ffmpeg and ffprobe ship with Remotion's compositor, so the colour tests need nothing else installed
 const ff = (tool, args) => {
-  const dir = path.dirname(createRequire(import.meta.url).resolve(`@remotion/compositor-${process.platform}-${process.arch}/package.json`));
+  const dir = path.dirname(ffmpegPath());
   const env = {...process.env, DYLD_LIBRARY_PATH: dir, LD_LIBRARY_PATH: dir};
   const r = spawnSync(path.join(dir, tool), args, {env, maxBuffer: 1 << 26});
   if (r.status !== 0) throw new Error(`${tool} failed: ${String(r.stderr).slice(-400)}`);
