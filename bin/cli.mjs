@@ -312,7 +312,7 @@ async function main() {
     log(`${KIT_NAME} skill ${cmd}${o.dryRun ? ' (dry run)' : ''}`);
     if (cmd === 'install') {
       log(banner());
-      installSkill(o);
+      if (!installSkill(o).length) return (process.exitCode = 1);
       log(`now tell your agent what you want to see, for example:\n  "Use ${KIT_NAME}: my name in gold 3D letters over a night city, as a web hero and a 6 s video."`);
     } else removeSkill(o);
     return;

@@ -542,6 +542,16 @@ test('install: copies the skill, updates only its own folder, never follows a sy
   ok(log2.some((l) => l.includes('blocked')) && !fs.existsSync(path.join(home2, 'real', 'skills')), 'symlink on the path');
   for (const h of [home, home2]) fs.rmSync(h, {recursive: true, force: true});
 });
+test('install: a fresh computer with no agent folder still gets the skill', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'c3-home-'));
+  const at = (...p) => fs.existsSync(path.join(home, ...p, 'skills', 'connect-ai-three', 'SKILL.md'));
+  installSkill({home, env: {}, log: () => {}});
+  ok(at('.claude') && at('.agents') && at('.gemini', 'config'), 'the three a beginner most likely has');
+  const home2 = fs.mkdtempSync(path.join(os.tmpdir(), 'c3-home-'));
+  installSkill({home: home2, env: {CLAUDECODE: '1'}, log: () => {}});
+  ok(fs.existsSync(path.join(home2, '.claude', 'skills', 'connect-ai-three', 'SKILL.md')) && !fs.existsSync(path.join(home2, '.gemini')), 'only the agent that runs us');
+  for (const h of [home, home2]) fs.rmSync(h, {recursive: true, force: true});
+});
 test('web: one html file, only the adapters the spec uses', async () => {
   const {buildWeb} = await import('../lib/web.mjs');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'c3-web-'));
