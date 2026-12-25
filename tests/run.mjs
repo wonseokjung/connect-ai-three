@@ -377,6 +377,7 @@ test('film: the self-check sees a video that does not move, and passes our own f
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'c3-still-'));
   const still = path.join(dir, 'still.mp4');
   const ex = findExample('caustic-water');
+  if (!fs.existsSync(path.join(ex.dir, 'preview.jpg'))) return;      // previews are in the repository, not in the npm package
   ff('ffmpeg', ['-y', '-v', 'error', '-loop', '1', '-framerate', '30', '-i', path.join(ex.dir, 'preview.jpg'), '-t', '1', '-vf', 'scale=320:180:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-r', '30', ...BT709_OUT, still]);
   const r = checkVideo(still, {frames: 30, fps: 30, width: 320, height: 180});
   fs.rmSync(dir, {recursive: true, force: true});
@@ -551,6 +552,10 @@ test('install: a fresh computer with no agent folder still gets the skill', () =
   installSkill({home: home2, env: {CLAUDECODE: '1'}, log: () => {}});
   ok(fs.existsSync(path.join(home2, '.claude', 'skills', 'connect-ai-three', 'SKILL.md')) && !fs.existsSync(path.join(home2, '.gemini')), 'only the agent that runs us');
   for (const h of [home, home2]) fs.rmSync(h, {recursive: true, force: true});
+});
+test('render: two projects with the same folder name never share one temporary render folder', async () => {
+  const {bundleDir} = await import('../lib/render.mjs');
+  ok(bundleDir('/home/a/one/my-first-three-video') !== bundleDir('/home/a/two/my-first-three-video'), 'one folder each');
 });
 test('web: one html file, only the adapters the spec uses', async () => {
   const {buildWeb} = await import('../lib/web.mjs');
